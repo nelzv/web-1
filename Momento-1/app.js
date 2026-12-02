@@ -39,14 +39,14 @@ const menuHerramientasHefesto = () => {
   let opcionMenu;
 
   do {
-    opcionMenu = prompt(
+    opcionMenu = Number(prompt(
       "MENU HEFESTO HERRAMIENTAS:\n" +
-        "1. Ver inventario de herramientas dispnibles\n" +
+        "1. Ver inventario de herramientas disponibles\n" +
         "2. Prestar herramienta\n" +
         "3. Devolver herramienta\n" +
         "4. Salir\n" +
-        "ELIGE UNA OPCION DEL MENU(1-4): ",
-    );
+        "ELIGE UNA OPCION DEL MENU (1-4): ",
+    ));
 
     switch (opcionMenu) {
       case 1:
