@@ -10,6 +10,14 @@ const INVENTARIO = {
   llave: { precio: 20000, stock: 6 },
 };
 
+const calculoPrestarHerramienta = (precioDia, cantidad, dias) => {
+  return precioDia * cantidad * dias;
+};
+
+const actualizarStockInventario = (stockActual, cantidadNueva) => {
+  return stockActual + cantidadNueva;
+};
+
 const inicioSesionHefesto = () => {
   for (let intentos = 0; intentos < 3; intentos++) {
     let nombre = prompt(
@@ -39,14 +47,16 @@ const menuHerramientasHefesto = () => {
   let opcionMenu;
 
   do {
-    opcionMenu = Number(prompt(
-      "MENU HEFESTO HERRAMIENTAS:\n" +
-        "1. Ver inventario de herramientas disponibles\n" +
-        "2. Prestar herramienta\n" +
-        "3. Devolver herramienta\n" +
-        "4. Salir\n" +
-        "ELIGE UNA OPCION DEL MENU (1-4): ",
-    ));
+    opcionMenu = Number(
+      prompt(
+        "MENU HEFESTO HERRAMIENTAS:\n" +
+          "1. Ver inventario de herramientas disponibles\n" +
+          "2. Prestar herramienta\n" +
+          "3. Devolver herramienta\n" +
+          "4. Salir\n" +
+          "ELIGE UNA OPCION DEL MENU (1-4): ",
+      ),
+    );
 
     switch (opcionMenu) {
       case 1:
@@ -60,11 +70,74 @@ const menuHerramientasHefesto = () => {
         break;
 
       case 2:
-        console.log("Modulo de prestamo de herramientas seleccionado.");
+        let herramientaPrestar = prompt(
+          "ESCRIBA LA HERRAMIENTA QUE DESEA PRESTAR: ",
+        ).toLowerCase;
+
+        if (INVENTARIO[herramientaPrestar]) {
+          let cantidadPrestar = Number(
+            prompt("¿CUANTAS UNIDADES QUIERE PRESTAR?: "),
+          );
+          let diasPrestar = Number(
+            prompt("¿POR CUANTOS DIAS LA VA A PEDIR PRESTADA?: "),
+          );
+
+          if (
+            cantidadPrestar > 0 &&
+            diasPrestar > 0 &&
+            INVENTARIO[herramientaPrestar].stock >= cantidadPrestar
+          ) {
+            let totalPagar = calculoPrestarHerramienta(
+              INVENTARIO[herramientaPrestar].precio,
+              cantidadPrestar,
+              diasPrestar,
+            );
+
+            INVENTARIO[herramientaPrestar].stock = actualizarStockInventario(
+              INVENTARIO[herramientaPrestar].stock,
+              -cantidadPrestar,
+            );
+            console.log(
+              `PRESTAMO REGISTRADO > Herramienta: ${herramientaPrestar} | Cantidad: ${cantidadPrestar} | Dias: ${diasPrestar}\n` +
+                `Total a pagar: $${totalPagar} | Nuevo stock disponible: ${INVENTARIO[herramientaPrestar].stock}`,
+            );
+          } else {
+            alert(
+              "ERROR >> POSIBLEMENTE FUERA DE STOCK, REVISE CON LA OPCION 1 DEL MENU.",
+            );
+          }
+        } else {
+          alert("ERROR >> LA HERRAMIENTA NO EXISTE EN EL STOCK");
+        }
         break;
 
       case 3:
-        console.log("Modulo de devolucion de herramientas seleccionado.");
+        let herramientaDevolver = prompt(
+          "ESCRIBA LA HERRAMIENTA QUE DESEA DEVOLVER AL STOCK",
+        ).toLowerCase();
+
+        if (INVENTARIO[herramientaDevolver]) {
+          let cantidadNueva = Number(
+            prompt("¿CUANTAS UNIDADES DESEA DEVOLVER?: "),
+          );
+
+          if (cantidadNueva > 0) {
+            INVENTARIO[herramientaDevolver].stock = actualizarStockInventario(
+              INVENTARIO[herramientaDevolver].stock,
+              cantidadNueva,
+            );
+
+            console.log(
+              `DEVOLUCION REGISTRADA > Herramienta: ${herramientaDevolver} | Devueltas: ${cantidadNueva} | Stock actualizado: ${INVENTARIO[herramientaDevolver].stock}`,
+            );
+          } else {
+            alert("ERROR >> CANTIDAD INVALIDA.");
+          }
+        } else {
+          alert(
+            "ERROR >> LA HERRAMIENTA NO EXISTE EN EL STOCK, REVISE CON LA OPCION 1 DEL MENU.",
+          );
+        }
         break;
 
       case 4:
@@ -76,4 +149,8 @@ const menuHerramientasHefesto = () => {
   } while (opcionMenu !== 4);
 };
 
-menuHerramientasHefesto();
+if (inicioSesionHefesto) {
+  menuHerramientasHefesto();
+} else {
+  console.log("ACCESO BLOQUEADO: SE AGOTARON LOS 3 INTENTOS PERMITIDOS.");
+}
