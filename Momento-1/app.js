@@ -72,12 +72,13 @@ const menuHerramientasHefesto = () => {
       case 2:
         let herramientaPrestar = prompt(
           "ESCRIBA LA HERRAMIENTA QUE DESEA PRESTAR: ",
-        ).toLowerCase;
+        ).toLowerCase();
 
         if (INVENTARIO[herramientaPrestar]) {
           let cantidadPrestar = Number(
             prompt("¿CUANTAS UNIDADES QUIERE PRESTAR?: "),
           );
+          
           let diasPrestar = Number(
             prompt("¿POR CUANTOS DIAS LA VA A PEDIR PRESTADA?: "),
           );
